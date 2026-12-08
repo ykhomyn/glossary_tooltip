@@ -6,7 +6,8 @@ every published term that appears in the text is highlighted automatically.
 
 ## Features
 
-- Terms are managed in the **Glossary** vocabulary (name + description).
+- Terms are managed in the **Glossary** vocabulary: the term name is the
+  word to find in the text, and only the description is shown in the tooltip.
 - Works with any content type through a text format filter.
 - Multi-word terms; when one term is part of another ("Food" and
   "Wet food"), the longer one is used.
