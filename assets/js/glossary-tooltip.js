@@ -6,7 +6,7 @@
 (function ($, Drupal, once) {
   'use strict';
 
-  const tooltipSelector = '[data-glossary-tooltip]';
+  const tooltipSelector = '.glossary-tooltip';
   const triggerSelector = '.glossary-tooltip__trigger';
   // Minimal distance between the panel and the viewport edge, px.
   const margin = 14;
