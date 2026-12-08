@@ -1,0 +1,10 @@
+name: Glossary Tooltip
+type: module
+description: 'Highlights glossary terms in content and shows their description in an accessible tooltip.'
+package: Custom
+core_version_requirement: ^11.1
+configure: glossary_tooltip.settings
+dependencies:
+  - drupal:filter
+  - drupal:taxonomy
+  - drupal:text

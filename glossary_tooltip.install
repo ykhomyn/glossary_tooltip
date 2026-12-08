@@ -1,0 +1,46 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the Glossary Tooltip module.
+ */
+
+declare(strict_types=1);
+
+use Drupal\filter\Entity\FilterFormat;
+use Drupal\glossary_tooltip\Plugin\Filter\GlossaryTooltipFilter;
+
+/**
+ * Implements hook_install().
+ *
+ * Creates the "Glossary" vocabulary and enables the filter in the standard
+ * HTML text formats.
+ */
+function glossary_tooltip_install(bool $is_syncing): void {
+  // During a config sync the vocabulary and formats come from the config.
+  if ($is_syncing) {
+    return;
+  }
+
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_vocabulary');
+  if (!$storage->load(GlossaryTooltipFilter::VOCABULARY_ID)) {
+    $storage->create([
+      'vid' => GlossaryTooltipFilter::VOCABULARY_ID,
+      'name' => (string) t('Glossary'),
+      'description' => (string) t('Terms that are highlighted in content by the Glossary Tooltip module.'),
+    ])->save();
+  }
+
+  // Run last, so filters such as "Limit allowed HTML" do not strip the
+  // tooltip markup.
+  foreach (['basic_html', 'full_html'] as $format_id) {
+    $format = FilterFormat::load($format_id);
+    if ($format) {
+      $format->setFilterConfig('glossary_tooltip', [
+        'status' => TRUE,
+        'weight' => 100,
+      ]);
+      $format->save();
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a glossary term in content.
+ *
+ * Available variables:
+ * - id: Unique ID of the tooltip panel.
+ * - text: The text found in the content (the term with any punctuation
+ *   that directly follows it).
+ * - term: The glossary term title.
+ * - description: The term description, shortened to 100 characters.
+ * - url: URL of the term page.
+ * - is_truncated: TRUE if the description is longer than 100 characters;
+ *   the "Read more" link is shown only in this case.
+ */
+#}
+
+<span class="glossary-tooltip" data-glossary-tooltip>
+  <button type="button" class="glossary-tooltip__trigger" aria-expanded="false" aria-controls="{{ id }}" aria-describedby="{{ id }}-description">
+    {{ text }}
+  </button>
+  <span id="{{ id }}" class="glossary-tooltip__panel">
+    <span id="{{ id }}-description" class="glossary-tooltip__description">
+      {{ description }}
+    </span>
+    {% if is_truncated %}
+      <a href="{{ url }}" class="glossary-tooltip__more" aria-label="{{ 'Read more about @term'|t({'@term': term}) }}">
+        {{ 'Read more'|t }}
+      </a>
+    {% endif %}
+  </span>
+</span>

@@ -1,0 +1,10 @@
+{
+    "name": "drupal/glossary_tooltip",
+    "description": "Highlights glossary terms in content and shows their description in an accessible tooltip.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^11.1"
+    }
+}

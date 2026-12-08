@@ -1,0 +1,46 @@
+# --- PHP / Composer ---------------------------------------------------------
+/vendor/
+# A contrib-style module does not ship a lock file; the site's root
+# composer.lock decides the versions.
+/composer.lock
+
+# --- PHPUnit ----------------------------------------------------------------
+.phpunit.result.cache
+/.phpunit.cache/
+
+# --- Node / front-end build ---------------------------------------------------
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.eslintcache
+.stylelintcache
+.sass-cache/
+/.cache/
+
+# Source maps are created only by `npm run dev` / `npm run watch`.
+*.map
+
+# NOTE: dist/ and package-lock.json are committed on purpose:
+# Drupal loads the built files from dist/, and the lock file keeps the
+# build reproducible.
+
+# --- Environment --------------------------------------------------------------
+.env
+.env.*
+
+# --- IDE / editors --------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- OS -------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+# Created by Windows when files are copied into WSL.
+*:Zone.Identifier
