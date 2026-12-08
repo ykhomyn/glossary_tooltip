@@ -1,0 +1,155 @@
+/**
+ * @file
+ * Glossary tooltip styles.
+ */
+
+// Default values of the tooltip design tokens.
+$green: #0D7978;
+$white: #fff;
+$black: #000;
+$gray: #58595B;
+
+$font-family-roboto: 'Roboto', sans-serif;
+$font-family-roboto-slab: 'Roboto Slab', serif;
+
+.glossary-tooltip {
+  position: relative;
+  display: inline;
+
+  &__trigger {
+    padding: 0;
+    border-bottom: solid $green;
+    border-width: 0 0 1px;
+    color: $gray;
+    background: rgba($green, 10%);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  &__panel {
+    position: absolute;
+    z-index: 999;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    display: none;
+    width: 291px;
+    max-width: calc(100vw - 32px);
+    padding: 12px 24px;
+    transform: translateX(calc(-50% + var(--glossary-tooltip-shift)));
+    color: $white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px 0 rgba($black, .4);
+    background: $green;
+    font-size: 14px;
+    line-height: 1.45;
+    font-family: $font-family-roboto;
+    box-sizing: border-box;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      height: 14px;
+    }
+
+    // Small arrow pointing to the word.
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: calc(50% - var(--glossary-tooltip-shift));
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      border-radius: 2px 0;
+      background: $green;
+    }
+  }
+
+  // Visible on hover, keyboard focus and tap/click. Esc dismisses it.
+  &.is-open {
+    .glossary-tooltip__panel {
+      display: block;
+      animation: glossary-tooltip-in .4s ease-out;
+    }
+  }
+
+  // Shown below the word when there is no room above it.
+  &.is-below .glossary-tooltip__panel {
+    top: calc(100% + 14px);
+    bottom: auto;
+    animation: glossary-tooltip-in-below .4s ease-out;
+
+    &::before {
+      top: auto;
+      bottom: 100%;
+    }
+
+    &::after {
+      top: 0;
+      transform: translate(-50%, -50%) rotate(225deg);
+    }
+  }
+
+  &__description {
+    display: block;
+  }
+
+  &__more {
+    position: relative;
+    display: inline-block;
+    margin-top: 5px;
+    padding: 0 22px 0 0;
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+    color: $white;
+    font-weight: 500;
+    font-family: $font-family-roboto-slab;
+
+    // Decorative external link icon. Override in a theme to replace it.
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6'/%3E%3Cpath d='M20 4l-9 9'/%3E%3Cpath d='M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") no-repeat center/contain;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+  }
+}
+
+// Panel above the word.
+@keyframes glossary-tooltip-in {
+  from {
+    opacity: 0;
+    bottom: calc(100% + 18px);
+  }
+
+  to {
+    opacity: 1;
+    bottom: calc(100% + 14px);
+  }
+}
+
+// Panel below the word (.is-below).
+@keyframes glossary-tooltip-in-below {
+  from {
+    opacity: 0;
+    top: calc(100% + 18px);
+  }
+
+  to {
+    opacity: 1;
+    top: calc(100% + 14px);
+  }
+}

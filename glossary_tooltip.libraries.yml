@@ -1,0 +1,22 @@
+tooltip:
+  version: VERSION
+  css:
+    component:
+      dist/css/glossary-tooltip.css: { minified: true }
+  js:
+    dist/js/glossary-tooltip.js: { minified: true }
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once
+    - glossary_tooltip/fonts
+
+# Roboto and Roboto Slab. If the site already loads the same fonts,
+# override or disable this library in the theme's *.info.yml to avoid
+# loading them twice:
+#   libraries-override:
+#     glossary_tooltip/fonts: false
+fonts:
+  css:
+    base:
+      'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&display=swap': { type: external }
